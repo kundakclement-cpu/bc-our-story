@@ -830,7 +830,7 @@ h2{font-size:clamp(1.85rem,5.8vw,3rem);line-height:1.06;letter-spacing:-.045em;c
 }
 @keyframes giftFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.04)}}
 .heart-gift-box svg{width:88px;height:84px;filter:drop-shadow(0 10px 18px rgba(128,93,188,.35))}
-.heart-gift-box.opened{transform:scale(1.3);opacity:0;pointer-events:none}
+.heart-gift-box.opened{transform:scale(1.06) translateY(-3px);opacity:0;pointer-events:none;animation:none;transition:transform .42s ease,opacity .42s ease}
 
 .gift-reveal{
   display:none;
@@ -1147,7 +1147,7 @@ h2{font-size:clamp(1.85rem,5.8vw,3rem);line-height:1.06;letter-spacing:-.045em;c
 .w-note{position:relative;z-index:1;margin:-8px 0 0;max-width:30em;font-size:1.08rem;line-height:1.55;animation:wRise 1s 2.9s ease both}
 .w-slide{gap:24px}
 .art-orbs i{width:70vw;height:70vw;max-width:340px;max-height:340px;border-radius:50%;left:calc(var(--i)*30% - 15%);top:calc(var(--i)*32% - 5%);background:radial-gradient(rgba(255,255,255,.85),transparent 68%);animation:mote 9s calc(var(--i)*-3s) ease-in-out infinite}
-.art-rings i{left:50%;top:45%;width:200px;height:200px;margin:-100px;border:2px solid #c5a8f6;border-radius:50%;opacity:0;animation:ring 6s calc(var(--i)*1.5s) ease-out infinite}
+.art-rings{display:none!important}
 .art-bokeh i{width:64px;height:64px;border-radius:50%;background:radial-gradient(#ffc877,transparent 70%);animation:mote 7s calc(var(--i)*-.8s) ease-in-out infinite}
 .art-petals i{top:-30px;width:14px;height:20px;border-radius:80% 0 80% 0;background:#9e7add;opacity:.55;animation:fall 8s calc(var(--i)*-.47s) linear infinite}
 .art-bubbles i{top:100%;width:74px;height:40px;border-radius:20px 20px 20px 4px;background:rgba(255,255,255,.16);animation:rise 10s calc(var(--i)*-1.15s) linear infinite}
@@ -1220,10 +1220,12 @@ h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif}
 .t-item{position:relative;margin-bottom:44px;opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s,transform 1.1s,filter 1.1s}
 .t-item.seen{opacity:1;transform:none;filter:none}
 .t-dot{position:absolute;left:-34px;top:4px;width:19px;height:19px;border-radius:50%;background:#fbf9ff;border:5px solid #9270cf;box-shadow:0 0 0 6px rgba(196,167,247,.35),0 0 18px #9270cf}
-.t-item time{font-family:Georgia,serif;font-size:1.9rem;color:var(--deep)}
-.t-art{margin:10px 0;padding:14px;border-radius:26px;background:radial-gradient(circle at 50% 40%,#fff,#e9dffc)}
+.t-event-card{padding:16px 18px 18px;border:1px solid rgba(196,167,247,.55);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(247,243,255,.96));box-shadow:0 12px 30px rgba(73,52,95,.09)}
+.t-item time{display:block;font-family:Georgia,serif;font-size:1.55rem;letter-spacing:.06em;color:var(--deep);text-align:center}
+
+.t-art{margin:7px 0 9px;padding:4px 10px;border-radius:18px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.8),rgba(233,223,252,.55))}
 .t-art svg{display:block;width:100%;max-width:290px;margin:auto;overflow:visible;filter:drop-shadow(0 8px 8px rgba(73,52,95,.2))}
-.t-item p{margin:0;font-size:1.04rem;line-height:1.75}
+.t-item p{margin:0;font-size:1.02rem;line-height:1.65;text-align:center}
 .bob{animation:dFloat 4s ease-in-out infinite}.flame{animation:dTwinkle 1s ease-in-out infinite}
 .t-end{margin:28px 0 6px;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:1.35rem;line-height:1.55;color:var(--deep);opacity:0;transition:opacity 1.6s}
 .t-end.seen{opacity:1}
@@ -1283,9 +1285,175 @@ h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif}
 .sn-floats i{position:absolute;font-style:normal;font-size:1.5rem;color:#c4a7f7;animation:mote 6s ease-in-out infinite}
 .sn-check{display:grid;gap:8px;margin:14px 0;padding:18px 14px;border:2px solid #9270cf;border-radius:20px;background:#f3eeff;color:#49345f;font-size:1.15rem}
 .sn-check strong{font-size:1.2rem;line-height:1.4}.sn-check b{font-size:1.3rem}
+
+/* ===== gift box entrance ===== */
+#hello{position:fixed;inset:0;z-index:120;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(22px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 47%,rgba(255,220,247,.85),transparent 42%),linear-gradient(175deg,#523584,#9872cf 45%,#d9c2f6);color:#fff;transition:opacity 1.1s}
+#hello.leaving{opacity:0;pointer-events:none}
+.hl-bg{position:absolute;inset:0;pointer-events:none}
+.hl-bg i{position:absolute;font-style:normal;color:#ffe3fa;opacity:.55;text-shadow:0 0 12px #ffb8ea;animation:hlFloat 6s ease-in-out infinite}
+.hl-bg i.up{z-index:3;opacity:0;color:#ff9fd6;animation:hlUp 2.2s ease-out forwards}
+#hello h1,#hello p{margin:0;position:relative;text-shadow:0 2px 14px rgba(60,30,100,.7)}
+#hello h1{font:700 min(7vw,2rem)/1.35 "Iowan Old Style","Palatino",Georgia,serif;color:#fff}
+#hello p{font:700 1.3rem Georgia,serif;color:#3f2865;text-shadow:0 0 10px #fff}
+#hello p.hand{font:1.55rem "Snell Roundhand","Noteworthy",cursive;margin:6px 0}
+#hello p.date{font-size:1rem;letter-spacing:.14em}
+#hello .t{animation:hlIn 1.2s var(--d) ease both}
+.hl-box{position:relative;flex:0 1 420px;min-height:0;width:100%;display:flex;justify-content:center;animation:hlBox 1.4s .2s cubic-bezier(.3,1.3,.5,1) both}
+#giftbox{width:100%;max-width:390px;height:100%;overflow:visible;animation:hlHover 4s ease-in-out infinite;filter:drop-shadow(0 16px 20px rgba(50,20,90,.35))}
+#unwrap{position:relative;border:2px solid #ffe0f6;border-radius:99px;padding:17px 32px;font-family:inherit;font-size:1.15rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#b46ee0,#6f39b3);cursor:pointer;touch-action:manipulation}
+#hello #unwrap{animation:hlIn 1.2s var(--d) ease both,hlPulse 2.2s 6s ease-in-out infinite}
+.inside,.beam{opacity:0;transition:opacity 1s 1.1s}.opened .inside{opacity:1}.opened .beam{opacity:.85}
+.bow,.bl,.br,.tl,.tr,#lid{transition:transform 1s ease;transform-origin:0 0}
+.opened .bl{transform:rotate(-28deg) scale(.8)}.opened .br{transform:rotate(28deg) scale(.8)}
+.opened .tl{transform:translate(-22px,14px) rotate(-16deg)}.opened .tr{transform:translate(22px,14px) rotate(16deg)}
+#lid{transform-box:view-box;transform-origin:160px 160px}
+.opened #lid{transform:translate(-24px,-390px) rotate(-18deg);transition:transform 1.3s .9s cubic-bezier(.3,.9,.3,1)}
+.wrap{transition:opacity 1s}.opened>.hl-box #giftbox>.wrap{opacity:.35}
+.halo{animation:hlHalo 2s ease-in-out infinite}
+.hl-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff,#fbdcf4 35%,#d9c9f7);z-index:2;transition:opacity 1s 2.2s}
+.opened .hl-light{opacity:1}
+@keyframes hlIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes hlBox{from{opacity:0;transform:scale(.6) translateY(30px)}}
+@keyframes hlHover{50%{transform:translateY(-10px)}}
+@keyframes hlFloat{50%{transform:translateY(-18px) rotate(10deg)}}
+@keyframes hlUp{15%{opacity:1}to{opacity:0;transform:translateY(-55vh) scale(1.5)}}
+@keyframes hlPulse{50%{box-shadow:0 0 34px #ffc4ef}}
+@keyframes hlHalo{50%{opacity:.4}}
+
+/* ===== chapter 01, refreshed ===== */
+.dayone .d-sky{padding:26px 12px 36px;background:radial-gradient(circle at 50% 45%,#8c6bc9,transparent 62%),linear-gradient(170deg,#2d1d47,#5b4178 60%,#8a68b8)}
+.d-orbit{display:block;width:100%;height:auto;overflow:visible;position:relative}
+.d-orbit path{fill:none;stroke:#e6d6ff;stroke-width:2;stroke-linecap:round}
+.d-orbit .p1,.d-orbit .p2{stroke-dasharray:1;filter:drop-shadow(0 0 6px #c4a7f7)}
+.page.active .d-orbit .p1,.page.active .d-orbit .p2{animation:dDraw 2s .3s ease-in-out both}
+.d-orbit .meet{transform-origin:150px 43px;animation:meetPop 1s 2.1s cubic-bezier(.3,1.6,.4,1) both,hlBeat 2s 3.2s ease-in-out infinite}
+.d-orbit .meet path{fill:#f3c4e8;stroke:#fff;filter:drop-shadow(0 0 10px #ffb8e6)}
+.d-big{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;font:700 min(24vw,7rem)/1 "Iowan Old Style",Georgia,serif;text-shadow:0 0 30px #c4a7f7}
+.d-big span{animation:dNum 1.4s 2.4s cubic-bezier(.2,.9,.3,1.2) both}.d-big span+em+span{animation-delay:2.8s}
+.d-big em{font-style:normal;color:#e6c6ff;animation:lavIn 1s 3.1s both}
+.d-year{position:relative;font:1.5rem Georgia,serif;letter-spacing:.6em;padding-left:.6em;margin-top:6px;animation:lavIn 1.2s 3.4s both}
+.dayone .d-line path{animation-delay:3.8s}.dayone .d-sky b{animation-delay:4.4s}.dayone .d-sky .d-sub{animation-delay:5s}
+.dayone .secret-spot{margin:26px 0;padding:20px 10px 16px;border-radius:30px;background:linear-gradient(160deg,#fbf9ff,#e9dffc);box-shadow:var(--shadow)}
+.dayone .story-text{background:#fbf9ff;border:1px solid #e4d8f5;border-radius:26px;padding:24px 20px;box-shadow:var(--shadow);font-family:Georgia,serif;line-height:1.9}
+.dayone .quote{border:0;background:none;font-size:1.4rem;line-height:1.55}
+.dayone .secret-spot .secret-envelope{width:220px;height:150px}
+.dayone .secret-envelope .le{transform:scale(.88);transform-origin:center}
+.le{position:relative;display:block;width:250px;height:165px;flex:none;perspective:900px}
+.le>span{position:absolute}
+.le-back{inset:0;border-radius:14px;background:#7b58b4;z-index:1}
+.le-paper{left:14px;right:14px;top:12px;height:142px;z-index:2;border-radius:7px;background:#fffdfd;box-shadow:0 0 12px rgba(73,52,95,.25);display:flex;flex-direction:column;gap:13px;padding:22px 18px;transition:transform 1.7s cubic-bezier(.45,0,.2,1)}
+.le-paper i{height:3px;border-radius:2px;background:#dccbf5}.le-paper i:last-child{width:60%}
+.le-front{inset:0;z-index:3;border-radius:14px;background:linear-gradient(165deg,#e8dbfd,#b594e8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.le-flap{left:0;right:0;top:0;height:100px;z-index:4;transform-origin:top;background:linear-gradient(#d9c4fa,#a883e2);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 1.1s ease,z-index 0s .55s}
+.le-seal{left:calc(50% - 22px);top:74px;width:44px;height:44px;z-index:5;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#ffe3f6;background:radial-gradient(circle at 35% 30%,#b46ee0,#5d2f8f);box-shadow:0 3px 8px rgba(50,20,90,.4);transition:transform .5s,opacity .5s}
+#love1{position:fixed;inset:0;z-index:82;display:none;overflow-y:auto;overflow-x:hidden;background:radial-gradient(circle at 50% 45%,#a988dc,#3c2760 75%);padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));text-align:center}
+#love1.active{display:block;animation:uniFade .7s both}
+.lv-stage{height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14vh}
+.lv-stage .le{filter:drop-shadow(0 18px 24px rgba(20,5,40,.45));animation:leIn 1s cubic-bezier(.3,1.3,.5,1) both}
+.unseal .le-seal{transform:scale(1.9);opacity:0}.flap .lv-stage .le-flap{transform:rotateX(180deg);z-index:0}
+.rise .lv-stage .le-paper{transform:translateY(-185px) scale(1.04)}
+.lv-sheet{display:none;max-width:440px;margin:auto;padding:28px 24px;border-radius:22px;background:#fffdfd;color:#493f55;box-shadow:0 24px 60px rgba(20,5,40,.45)}
+#love1.read .lv-stage{display:none}#love1.read{display:flex;flex-direction:column}
+.read .lv-sheet{display:block;flex:none;animation:lvGrow 1.1s cubic-bezier(.25,1,.4,1) both}
+.lv-heart{font-size:2rem;color:#9270cf;animation:hlBeat 2s ease-in-out infinite}
+.lv-sheet h3{margin:6px 0 16px;font-size:.85rem;letter-spacing:.08em;color:#9270cf}
+.lv-text{font:1.25rem/1.8 "Noteworthy","Bradley Hand",cursive}.lv-text p{margin:12px 0;opacity:0}
+.read .lv-text p{animation:uniLine 1.2s ease forwards}
+.lv-sheet small{display:block;margin:16px 0 12px;color:#776a89;font-weight:700}
+@keyframes meetPop{from{opacity:0;transform:scale(0)}}
+@keyframes dNum{from{opacity:0;transform:translateY(40px) scale(1.4);filter:blur(14px)}}
+@keyframes leIn{from{opacity:0;transform:translateY(60px) scale(.7)}}
+@keyframes lvGrow{from{opacity:0;transform:translateY(-60px) scale(.6)}}
+
+.ch1 .cal{position:relative;margin:24px 2px 10px;border-radius:24px;background:#fffdff;box-shadow:0 18px 40px rgba(73,52,95,.18);overflow:visible;transform:rotate(-1.2deg);animation:none}
+.cal .ring{position:absolute;top:-14px;width:13px;height:34px;border-radius:9px;background:linear-gradient(90deg,#8d6cc4,#d9c6f7,#7a58b3);z-index:2}.cal .l{left:22%}.cal .r{right:22%}
+.cal-head{padding:24px 0 14px;border-radius:24px 24px 0 0;background:linear-gradient(135deg,#a882e0,#6d4ea3);color:#fff;font:700 2.1rem Georgia,serif;letter-spacing:.2em}.cal-head em{font-weight:400;font-size:1.2rem;opacity:.85}
+.cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);padding:0 12px;text-align:center}
+.cal-week{padding-top:14px;font-size:.72rem;color:#9270cf}.cal-days{padding-block:6px 12px;row-gap:2px}
+.cal-days i{font-style:normal;height:34px;display:grid;place-items:center;color:#776a89;font-size:.95rem;position:relative}
+.cal-days i.on{color:#fff;font-weight:800;font-size:1.15rem;z-index:1}
+.cal-days i.on:before{content:"♥";position:absolute;z-index:-1;font-size:3.4rem;color:#9270cf;text-shadow:0 0 14px #c4a7f7}
+.cal-note{margin:0 16px;padding:14px 0 18px;border-top:2px dashed #e4d8f5;color:#49345f}.cal-note b{display:block;font-size:1.05rem}.cal-note span{font:italic .95rem Georgia,serif;color:#776a89}
+.ch1 .secret-spot{background:none;box-shadow:none;padding:0;margin:22px 0}
+.ch1 .story-text{position:relative;transform:rotate(.8deg);border-radius:6px;background:repeating-linear-gradient(#fffdff 0 33px,#ece3fb 34px 35px);border:0;font:1.2rem/35px "Noteworthy","Bradley Hand",cursive;padding:35px 20px;margin-top:34px;color:#493f55}
+.ch1 .story-text:before{content:"";position:absolute;top:-13px;left:calc(50% - 55px);width:110px;height:28px;background:rgba(196,167,247,.75);transform:rotate(-3deg)}
+.ch1 .quote{margin-top:24px;padding:24px 18px;border-radius:24px;background:linear-gradient(135deg,#7c5bb5,#49345f);color:#fff;border:0;box-shadow:0 14px 30px rgba(73,52,95,.25)}
+
+.page.active.ch1 .cal{animation:calDrop 1.2s .3s cubic-bezier(.3,1.4,.5,1) both}
+.page.active.ch1 .cal-days i.on{animation:calPop .9s 1.6s cubic-bezier(.3,1.8,.5,1) both,hlBeat 1.8s 2.8s ease-in-out infinite}
+@keyframes calDrop{from{opacity:0;transform:translateY(-70px) rotate(-9deg)}}
+@keyframes calPop{from{opacity:0;transform:scale(3)}}
+
+/* ===== livelier gift entrance ===== */
+#hello{transition:opacity 1.45s ease,filter 1.45s ease,transform 1.45s ease}
+#hello.leaving{opacity:0;filter:blur(7px);transform:scale(1.015);pointer-events:none}
+#hello h1.t{animation:giTitle 1.8s var(--d) cubic-bezier(.2,.8,.2,1) both}
+.hl-box{animation:giDrop 1.6s .2s both;transition:transform 2s 1.5s ease-in}
+.hl-orbit{position:absolute;left:50%;top:52%;width:0;height:0;pointer-events:none}
+.hl-orbit i{position:absolute;font-style:normal;color:#fff;text-shadow:0 0 10px #ffb8ea;animation:giOrbit 7s linear infinite}
+#giftbox{position:relative;cursor:pointer;transform-origin:50% 90%;animation:giIdle 4.5s 1.8s ease-in-out infinite}
+#giftbox.shaking{animation:giShake .75s ease-in-out both}
+.seal>path{animation:hlBeat 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.inside,.beam{transition-delay:.25s}.opened #lid{transform:translate(-44px,-150px) rotate(-26deg);transition:transform 1.4s .05s cubic-bezier(.2,1.4,.4,1)}
+#giftbox>.wrap{transition:transform .9s ease-in,opacity .9s}.opened>.hl-box #giftbox>.wrap{transform:translateY(46px);opacity:0}
+.opened>.hl-box{transform:scale(1.35)}
+.opened>.t,.opened>div>.t{transition:opacity .6s;animation:giOut .7s forwards!important}
+.hl-bit{position:absolute;left:50%;top:48%;z-index:3;font-style:normal;pointer-events:none;opacity:0;text-shadow:0 0 10px #fff}
+@keyframes giTitle{from{opacity:0;letter-spacing:.12em;filter:blur(14px);transform:translateY(-20px)}}
+@keyframes giDrop{0%{opacity:0;transform:translateY(-55vh) scale(.8)}55%{opacity:1;transform:translateY(0) scale(1.12,.86)}72%{transform:translateY(-26px) scale(.95,1.06)}86%{transform:translateY(0) scale(1.04,.96)}100%{opacity:1;transform:none}}
+@keyframes giIdle{0%,62%,100%{transform:none}30%{transform:translateY(-12px)}68%{transform:rotate(-4deg)}73%{transform:rotate(4deg)}78%{transform:rotate(-3deg)}83%{transform:rotate(2deg)}}
+@keyframes giShake{10%,30%,50%,70%{transform:rotate(-5deg) scale(1.03,.97)}20%,40%,60%,80%{transform:rotate(5deg) scale(.98,1.04)}90%{transform:scale(1.12,.86)}}
+@keyframes giOrbit{from{transform:rotate(0) translateX(165px) rotate(0)}to{transform:rotate(360deg) translateX(165px) rotate(-360deg)}}
+@keyframes giOut{from{opacity:1}to{opacity:0;transform:translateY(14px)}}}
+
+/* ===== smooth intro + portal reveal ===== */
+#hello,#hello.leaving{transition:none;filter:none;transform:none;opacity:1}
+.hl-box{animation:pvDrop 2s .2s cubic-bezier(.22,1,.36,1) both}
+#giftbox{animation:pvFloat 5s 2.2s ease-in-out infinite}
+#giftbox.shaking{animation:pvSwell .75s ease-in-out both}
+.hl-light{transition:opacity 1.2s 1.2s;background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.95),rgba(251,220,244,.6) 18%,transparent 55%)}
+#unwrap{overflow:hidden;transition:transform .2s}#unwrap:active{transform:scale(.95)}
+#unwrap:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:pvShine 3.2s 6s ease-in-out infinite}
+.hl-tap{position:absolute;z-index:4;pointer-events:none;font-style:normal;color:#ffe3fa;text-shadow:0 0 10px #ff9fd6;animation:pvTap 1.1s ease-out forwards}
+@keyframes pvDrop{from{opacity:0;transform:translateY(-70px) scale(.85);filter:blur(10px)}}
+@keyframes pvFloat{50%{transform:translateY(-12px) rotate(1.2deg)}}
+@keyframes pvSwell{35%{transform:scale(.93,.9)}70%{transform:scale(1.09,1.07) rotate(-1.5deg)}100%{transform:scale(1.02)}}
+@keyframes pvShine{0%{left:-60%}35%,100%{left:130%}}
+@keyframes pvTap{from{opacity:1}to{opacity:0;transform:translateY(-55px) scale(1.7)}}
+@keyframes pvArrive{from{transform:scale(1.07)}}
+@keyframes pvRise{from{opacity:0;transform:translateY(22px)}}
+
+
+/* Refined university-letter reveal: a real sheet is visible inside the envelope,
+   then slides upward before the full letter is presented from its top edge. */
+.uni-env{margin:14vh auto 0;overflow:visible;isolation:isolate}
+.uni-paper-teaser{
+  position:absolute;z-index:1;left:10%;right:10%;top:13px;height:130px;
+  padding:13px 12px 0;background:linear-gradient(180deg,#fffefa,#f5efff);
+  border:1px solid #e0d4ef;border-radius:5px 5px 2px 2px;
+  box-shadow:0 4px 12px rgba(65,45,92,.12);
+  color:#77628f;font:italic 12px Georgia,serif;text-align:left;
+  transform:translateY(0);transition:transform 1.45s cubic-bezier(.2,.78,.18,1);
+  display:flex;flex-direction:column;gap:8px;
+}
+.uni-paper-teaser span{font-size:19px}
+.uni-flap{z-index:4;backface-visibility:visible}
+.uni.open .uni-flap{z-index:0}
+.uni.extract .uni-paper-teaser{transform:translateY(-142px)}
+.uni.read{padding-top:calc(16px + env(safe-area-inset-top,0px));}
+.uni.read .uni-env{display:none}
+.uni.read .uni-body{display:block;margin:0 auto;max-width:520px;padding-top:0}
+.uni.read .uni-cap{margin:0 0 2px;line-height:1.1}
+.uni.read h3{margin:6px 0 16px}
+.uni-paper{scroll-margin-top:0}
+.uni.read .uni-paper{transform-origin:top center;animation:uniPaperLand .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes uniPaperLand{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-height:700px){.uni-env{margin-top:10vh}}
+
 </style>
 </head>
 <body>
+<div id="hello" role="dialog" aria-modal="true" aria-label="A gift for you"><div class="hl-bg" aria-hidden="true"></div><h1 class="t" style="--d:.8s">A little something, <span style="white-space:nowrap">just for you 🥹❤️</span></h1><div class="hl-box"><svg id="giftbox" viewBox="0 40 320 310" role="img" aria-label="A lavender gift box tied with a satin ribbon"><defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9a8f4"/><stop offset="1" stop-color="#9265cd"/></linearGradient><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9a6fd3"/><stop offset="1" stop-color="#613d99"/></linearGradient><linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1e3ff"/><stop offset="1" stop-color="#c7a5f2"/></linearGradient><linearGradient id="ll" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dcc2fb"/><stop offset="1" stop-color="#ab80df"/></linearGradient><linearGradient id="lr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b18ae2"/><stop offset="1" stop-color="#7a50b4"/></linearGradient><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0fb"/><stop offset="1" stop-color="#e59bd8"/></linearGradient><linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eeb0e0"/><stop offset="1" stop-color="#bb6fbd"/></linearGradient><linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4f8"/><stop offset="1" stop-color="#d27fd0"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9b4ff00"/><stop offset="1" stop-color="#fff2fb"/></linearGradient><radialGradient id="gl"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ffc2ea" stop-opacity=".9"/><stop offset="1" stop-color="#c4a7f7" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="315" rx="135" ry="22" fill="#3b2463" opacity=".4"/><path d="M48 166L160 204V312L48 272Z" fill="url(#lf)"/><path d="M160 204L272 166V272L160 312Z" fill="url(#rf)"/><g class="wrap"><path d="M90 180L118 190V297L90 287Z" fill="url(#rb)"/><path d="M202 190L230 180V287L202 297Z" fill="url(#rd)"/></g><g class="inside"><path d="M48 166L160 128 272 166 160 204Z" fill="#4a2a78"/><ellipse cx="160" cy="166" rx="92" ry="28" fill="url(#gl)"/></g><path class="beam" d="M62 166L10 20H310L258 166Q160 210 62 166Z" fill="url(#beam)"/><g id="lid"><path d="M40 160L160 200V230L40 190Z" fill="url(#ll)"/><path d="M160 200L280 160V190L160 230Z" fill="url(#lr)"/><path d="M40 160L160 120 280 160 160 200Z" fill="url(#tf)"/><path d="M40 160L160 200 280 160" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><g class="wrap"><path d="M88 176L116 185 236 145 208 136Z" fill="url(#rb)"/><path d="M204 185L232 176 112 136 84 145Z" fill="url(#rd)"/><path d="M88 176L116 185V215L88 206Z" fill="url(#rb)"/><path d="M204 185L232 176V206L204 215Z" fill="url(#rd)"/></g><g transform="translate(160 156)"><g class="bow"><g class="tl"><path d="M-3 2C-22 8 -40 22 -56 44L-40 40 -34 54C-26 30 -14 16 4 8Z" fill="url(#bw)"/></g><g class="tr"><path d="M3 2C22 8 40 22 56 44L40 40 34 54C26 30 14 16 -4 8Z" fill="url(#bw)"/></g><g class="bl"><path d="M0 0C-22-46 -78-52 -74-20C-72 6 -34 10 0 0Z" fill="url(#bw)"/><path d="M-8-6C-26-32 -60-38 -62-20C-50-10 -28-6 -8-6Z" fill="#8a55c0" opacity=".65"/><path d="M-14-22C-30-42 -58-47 -68-32" stroke="#fde9ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g><g class="br"><path d="M0 0C22-46 78-52 74-20C72 6 34 10 0 0Z" fill="url(#bw)"/><path d="M8-6C26-32 60-38 62-20C50-10 28-6 8-6Z" fill="#8a55c0" opacity=".65"/><path d="M14-22C30-42 58-47 68-32" stroke="#fde9ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g><rect x="-13" y="-16" width="26" height="24" rx="10" fill="url(#bw)"/><path d="M-6-11Q2-14 8-9" stroke="#fff" stroke-width="3" fill="none"/></g></g></g><g class="seal" transform="translate(160 260)"><circle r="42" fill="url(#gl)" class="halo"/><circle r="22" fill="#8d4fbd" stroke="#ffd9f6" stroke-width="3"/><path d="M0 16C-24 0-17-19 0-6C17-19 24 0 0 16Z" transform="scale(.75)" fill="#ffd3ee"/></g></svg></div><div><p class="t" style="--d:2.2s">From my heart to yours ❤️</p><p class="t hand" style="--d:3s">— Made with love. —</p><p class="t date" style="--d:3.8s">01.07 ♾️❤️</p></div><button type="button" class="t" style="--d:4.6s" id="unwrap" onclick="unwrapGift()">Unwrap your gift 🎁</button><div class="hl-light"></div></div>
 <div class="hearts" id="hearts"></div>
 
 <!-- Glitch-Free Interactive Wax-Sealed Envelope Opening Overlay -->
@@ -1336,7 +1504,7 @@ h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif}
 
 <!-- Special Final Ending Full-Screen Experience -->
 <div class="uni" id="uniLetter" role="dialog" aria-modal="true" aria-label="A little something for our future">
-<div class="uni-env" aria-hidden="true"><div class="uni-flap"></div></div>
+<div class="uni-env" aria-hidden="true"><div class="uni-paper-teaser"><span>🎓</span><i>Our next chapter…</i></div><div class="uni-flap"></div></div>
 <div class="uni-body"><div class="uni-cap" aria-hidden="true">🎓</div>
 <h3>A little something for our future 🎓❤️</h3>
 <div class="uni-paper"><p style="animation-delay:0.3s">A little reminder for our new chapter 🎓❤️</p><p style="animation-delay:1.1s">My love, we’re both stepping into university this January, and honestly, that’s something I’m really excited about. 🥹</p><p style="animation-delay:1.9s">We’ll have new experiences, new responsibilities, challenging moments and so much to learn. I hope we always remember why we started and the dreams we’re working towards.</p><p style="animation-delay:2.7s">Let’s encourage each other, remain disciplined and take our studies seriously. There will be days when things get overwhelming, but I hope we become each other’s encouragement rather than distractions.</p><p style="animation-delay:3.5s">Let’s give our education the attention it deserves, celebrate each other’s little victories and keep pushing one another to become better.</p><p style="animation-delay:4.3s">And above everything, let’s continue putting God first in everything we do.</p><p style="animation-delay:5.1s">I can’t promise that the journey will always be easy, but I hope we get to look back one day and be proud of how far we’ve come, both individually and together.</p><p style="animation-delay:5.9s">Here’s to growing in love, in faith and in knowledge. One step at a time. ❤️</p><p style="animation-delay:6.7s">Your biggest cheerleader,</p><p style="animation-delay:7.5s">Clement 🫶🏾</p></div>
@@ -1426,19 +1594,24 @@ h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif}
     </section>
 
     <!-- CHAPTER 01 (+ Secret Envelope 1) -->
-    <section class="page center dayone">
+    <section class="page center ch1">
       <div class="eyebrow">Chapter 01 · The day it became us</div>
       <h2>It started with a date…<br>and became a story. 🥹</h2>
-      <div class="d-sky"><div class="d-stars" aria-hidden="true"><i style="left:5%;top:9%;animation-delay:-0.00s"></i><i style="left:42%;top:62%;animation-delay:-0.35s"></i><i style="left:79%;top:25%;animation-delay:-0.70s"></i><i style="left:20%;top:78%;animation-delay:-1.05s"></i><i style="left:57%;top:41%;animation-delay:-1.40s"></i><i style="left:94%;top:4%;animation-delay:-1.75s"></i><i style="left:35%;top:57%;animation-delay:-2.10s"></i><i style="left:72%;top:20%;animation-delay:-2.45s"></i><i style="left:13%;top:73%;animation-delay:-2.80s"></i><i style="left:50%;top:36%;animation-delay:-3.15s"></i><i style="left:87%;top:89%;animation-delay:-3.50s"></i><i style="left:28%;top:52%;animation-delay:-3.85s"></i><i style="left:65%;top:15%;animation-delay:-4.20s"></i><i style="left:6%;top:68%;animation-delay:-4.55s"></i><i style="left:43%;top:31%;animation-delay:-4.90s"></i><i style="left:80%;top:84%;animation-delay:-5.25s"></i><i style="left:21%;top:47%;animation-delay:-5.60s"></i><i style="left:58%;top:10%;animation-delay:-5.95s"></i><i style="left:95%;top:63%;animation-delay:-6.30s"></i><i style="left:36%;top:26%;animation-delay:-6.65s"></i><i style="left:73%;top:79%;animation-delay:-7.00s"></i><i style="left:14%;top:42%;animation-delay:-7.35s"></i></div><div class="d-date">01.07.2026</div><svg class="d-line" viewBox="0 0 300 20" aria-hidden="true"><path pathLength="1" d="M5 12 Q80 2 150 10 T295 8"/></svg><b>THE DAY WE BECAME B&amp;C</b><span>Where our favourite chapter quietly began</span></div>
+      <div class="cal"><span class="ring l"></span><span class="ring r"></span><div class="cal-head">JULY <em>2026</em></div><div class="cal-week"><b>S</b><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b></div><div class="cal-days"><i></i><i></i><i></i><i class="on">1</i><i class="">2</i><i class="">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="">9</i><i class="">10</i><i class="">11</i><i class="">12</i><i class="">13</i><i class="">14</i><i class="">15</i><i class="">16</i><i class="">17</i><i class="">18</i><i class="">19</i><i class="">20</i><i class="">21</i><i class="">22</i><i class="">23</i><i class="">24</i><i class="">25</i><i class="">26</i><i class="">27</i><i class="">28</i><i class="">29</i><i class="">30</i><i class="">31</i></div><div class="cal-note"><b>The day we became B&amp;C 💜</b><span>Where our favourite chapter quietly began</span></div></div>
 <div class="secret-spot">
 <span class="secret-label">A little something waiting for you 💌</span>
 <span class="secret-sparks"><i>✦</i><i>✧</i><i>✦</i><i>✧</i>
-        <button class="secret-envelope secret-pos-1" type="button" data-secret="0" onclick="openDayEnvelope(this)" aria-label="Hidden secret love letter"><svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d8f5"/><stop offset="1" stop-color="#b394ea"/></linearGradient></defs><rect x="10" y="45" width="180" height="100" rx="12" fill="#8766bd"/><g class="e-note"><rect x="30" y="55" width="140" height="80" rx="6" fill="#fbf9ff"/><path d="M48 76H152M48 92H140M48 108H118" stroke="#c4a7f7" stroke-width="4" stroke-linecap="round"/></g><path d="M10 55 L100 112 L190 55 V133 Q190 145 178 145 H22 Q10 145 10 133Z" fill="url(#eb)"/><path class="e-flap" d="M12 48 H188 L100 108Z" fill="#c4a7f7" stroke="#fbf9ff" stroke-width="2"/><circle class="e-seal" cx="100" cy="104" r="12" fill="#6d4ea3"/></svg>
+        <button class="secret-envelope secret-pos-1" type="button" data-secret="0" onclick="openSecretLetter(0,this)" aria-label="Hidden secret love letter">
+          <svg viewBox="0 0 24 18" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="16" rx="3" fill="#f0e7ff" stroke="#8f6ace" stroke-width="1.5"/>
+            <path d="M2 2 L12 10 L22 2" fill="none" stroke="#8f6ace" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="9.5" r="2.2" fill="#7b56bc"/>
+          </svg>
         </button>
 </span>
 <span class="secret-hint">Tap to open</span>
 </div>
-      <p class="story-text">July 1, 2026 — the day we officially became B&amp;C. It will always be special to me because it's where our story began. 𝟎𝟏.𝟎𝟕 ♾️❤️ will always mean us.</p>
+      <p class="story-text">July 1, 2026 — the day we officially became a couple. It will always be special to me because it's where our story began. 𝟎𝟏.𝟎𝟕 ♾️❤️ will always mean us.</p>
       <div class="quote">“𝟎𝟏.𝟎𝟕 ♾️❤️ — not just a date, but the beginning of us.”</div>
     </section>
 
@@ -1447,7 +1620,7 @@ h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif}
       <div class="eyebrow">Chapter 02 · The firsts</div>
       <h2>Some moments deserve their own page.</h2>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3bcfa"/><stop offset="1" stop-color="#8766bd"/></linearGradient></defs></svg>
-      <div class="t-line"><article class="t-item"><i class="t-dot"></i><time>01 JULY</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><g class="bob"><path d="M100 18 l9 22 23 3 -17 15 5 23 -20 -12 -20 12 5 -23 -17 -15 23 -3Z" fill="url(#g3)"/></g><circle cx="42" cy="62" r="7" fill="#c4a7f7"/><circle cx="160" cy="40" r="5" fill="#c4a7f7"/><path d="M42 62 Q70 95 100 96 T160 40" fill="none" stroke="#b394ea" stroke-width="2" stroke-dasharray="3 6"/></svg></div><p><b>Our beginning.</b><br>The day we officially became a couple.</p></article><article class="t-item"><i class="t-dot"></i><time>20 AUG</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><g fill="#fff" stroke="#b394ea" stroke-width="3"><circle cx="45" cy="72" r="30"/><circle cx="155" cy="72" r="30"/><circle cx="45" cy="72" r="18" fill="#efe8fc"/><circle cx="155" cy="72" r="18" fill="#efe8fc"/></g><g class="bob"><rect x="76" y="14" width="50" height="34" rx="7" fill="#6d4ea3"/><rect x="88" y="8" width="18" height="9" rx="3" fill="#6d4ea3"/><circle cx="101" cy="31" r="11" fill="#e4d8f5"/><circle cx="101" cy="31" r="5" fill="#49345f"/></g><rect x="82" y="68" width="38" height="32" rx="4" fill="url(#g3)"/><path d="M101 68V100M82 80H120" stroke="#fbf9ff" stroke-width="5"/><path d="M101 68 C84 50 80 70 101 68 C122 70 118 50 101 68" fill="none" stroke="#6d4ea3" stroke-width="3"/></svg></div><p><b>Our first official date.</b><br>I remember waiting for you, sharing food, taking pictures and enjoying our time together. I also got to give you a few little gifts because I wanted to make the day special for you. ❤️</p></article><article class="t-item"><i class="t-dot"></i><time>24 OCT</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><ellipse cx="100" cy="100" rx="72" ry="7" fill="#e4d8f5"/><rect x="50" y="62" width="100" height="38" rx="8" fill="url(#g3)"/><rect x="66" y="40" width="68" height="26" rx="7" fill="#c4a7f7"/><path d="M50 72 q12 14 25 0 t25 0 t25 0 t25 0 V62 H50Z" fill="#fbf9ff"/><path d="M82 40V24M100 40V20M118 40V24" stroke="#6d4ea3" stroke-width="4"/><g class="flame" fill="#ffc75e"><ellipse cx="82" cy="17" rx="4" ry="7"/><ellipse cx="100" cy="13" rx="4" ry="7"/><ellipse cx="118" cy="17" rx="4" ry="7"/></g></svg></div><p><b>Your birthday.</b><br>October 24 — I'm so glad I got to be there and share a little part of your special day with you. ❤️</p></article></div>
+      <div class="t-line"><article class="t-item"><i class="t-dot"></i><div class="t-event-card"><time>01 JULY</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><g class="bob"><path d="M100 78 C91 69 70 54 70 39 C70 27 84 21 94 30 L100 36 L106 30 C116 21 130 27 130 39 C130 54 109 69 100 78Z" fill="url(#g3)"/></g><circle cx="42" cy="62" r="7" fill="#c4a7f7"/><circle cx="160" cy="40" r="5" fill="#c4a7f7"/><path d="M42 62 Q70 95 100 96 T160 40" fill="none" stroke="#b394ea" stroke-width="2" stroke-dasharray="3 6"/></svg></div><p><b>Our beginning.</b><br>The day we officially became a couple.</p></div></article><article class="t-item"><i class="t-dot"></i><div class="t-event-card"><time>20 AUG</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><g fill="#fff" stroke="#b394ea" stroke-width="3"><circle cx="45" cy="72" r="30"/><circle cx="155" cy="72" r="30"/><circle cx="45" cy="72" r="18" fill="#efe8fc"/><circle cx="155" cy="72" r="18" fill="#efe8fc"/></g><g class="bob"><rect x="76" y="14" width="50" height="34" rx="7" fill="#6d4ea3"/><rect x="88" y="8" width="18" height="9" rx="3" fill="#6d4ea3"/><circle cx="101" cy="31" r="11" fill="#e4d8f5"/><circle cx="101" cy="31" r="5" fill="#49345f"/></g><rect x="82" y="68" width="38" height="32" rx="4" fill="url(#g3)"/><path d="M101 68V100M82 80H120" stroke="#fbf9ff" stroke-width="5"/><path d="M101 68 C84 50 80 70 101 68 C122 70 118 50 101 68" fill="none" stroke="#6d4ea3" stroke-width="3"/></svg></div><p><b>Our first official date.</b><br>I remember waiting for you, sharing food, taking pictures and enjoying our time together. I also got to give you a few little gifts because I wanted to make the day special for you. ❤️</p></div></article><article class="t-item"><i class="t-dot"></i><div class="t-event-card"><time>24 OCT</time><div class="t-art" aria-hidden="true"><svg viewBox="0 0 200 110"><ellipse cx="100" cy="100" rx="72" ry="7" fill="#e4d8f5"/><rect x="50" y="62" width="100" height="38" rx="8" fill="url(#g3)"/><rect x="66" y="40" width="68" height="26" rx="7" fill="#c4a7f7"/><path d="M50 72 q12 14 25 0 t25 0 t25 0 t25 0 V62 H50Z" fill="#fbf9ff"/><path d="M82 40V24M100 40V20M118 40V24" stroke="#6d4ea3" stroke-width="4"/><g class="flame" fill="#ffc75e"><ellipse cx="82" cy="17" rx="4" ry="7"/><ellipse cx="100" cy="13" rx="4" ry="7"/><ellipse cx="118" cy="17" rx="4" ry="7"/></g></svg></div><p><b>Your birthday.</b><br>October 24 — I'm so glad I got to be there and share a little part of your special day with you. ❤️</p></div></article></div>
       <p class="story-text">August 20 will always be one of my favourite memories. Spending time with you, sharing a meal, taking pictures and celebrating your birthday on October 24 — it didn't need to be extravagant; having those days with you was more than enough. ❤️</p>
       <p class="t-end">Little moments, beautiful memories, and a story I’m grateful to be part of. ❤️</p>
     </section>
@@ -2676,8 +2849,13 @@ function openUniLetter(){
   const u=document.getElementById('uniLetter');
   u.className='uni active';u.scrollTop=0;
   startMusic();setMusicLevel(.03);
-  finaleTimers.push(setTimeout(()=>{u.classList.add('open');sfxEnvelope()},900));
-  finaleTimers.push(setTimeout(()=>{u.classList.add('read','cap');u.scrollTop=0},3000));
+  finaleTimers.push(setTimeout(()=>{u.classList.add('open');sfxEnvelope()},650));
+  finaleTimers.push(setTimeout(()=>{u.classList.add('extract')},1450));
+  finaleTimers.push(setTimeout(()=>{
+    u.classList.add('read','cap');
+    u.scrollTop=0;
+    requestAnimationFrame(()=>{u.scrollTop=0;});
+  },3300));
 }
 function closeUniLetter(){
   const u=document.getElementById('uniLetter');
@@ -2703,7 +2881,7 @@ function openMysteryGift(){
   if(gift.classList.contains('opened'))return;
   openBtn.style.display='none';
   gift.classList.add('opened');
-  sfxGift();burstHearts(22);
+  sfxGift();
 
   finaleTimers.push(setTimeout(()=>{
     gift.style.display='none';
@@ -2904,21 +3082,68 @@ function pickNote(){
   openNote(pool[Math.floor(Math.random()*pool.length)]);
 }
 /* ===== chapter 01 envelope and chapter 02 timeline ===== */
-function openDayEnvelope(btn){
-  if(btn.classList.contains('opening'))return;
-  btn.classList.add('opening');sfxEnvelope();
-  const page=index;
-  setTimeout(()=>{
-    if(index===page)openSecretLetter(0,btn);
-    setTimeout(()=>btn.classList.remove('opening'),600);
-  },1900);
-}
 const timelineWatch=new IntersectionObserver(es=>es.forEach(e=>{
   e.target.classList.toggle('seen',e.isIntersecting||e.target.classList.contains('seen'));
 }),{threshold:.35});
 document.querySelectorAll('.t-item,.t-end').forEach(el=>timelineWatch.observe(el));
 
 render();
+/* ===== gift box entrance ===== */
+(function(){
+  document.querySelector('.app').inert=true;document.body.style.overflow='hidden';
+  const bg=document.querySelector('#hello .hl-bg');
+  for(let i=0;i<22;i++)bg.insertAdjacentHTML('beforeend',`<i style="left:${(i*37+4)%94}%;top:${(i*53+3)%95}%;font-size:${.7+(i%3)*.35}rem;animation-delay:-${i*.4}s">${['♥','✦','·','✧'][i%4]}</i>`);
+})();
+function unwrapGift(){
+  const hello=document.getElementById('hello');
+  if(!hello||hello.dataset.going)return;
+  hello.dataset.going=1;
+  const box=hello.querySelector('#giftbox');
+  box.classList.add('shaking');
+  setTimeout(()=>{
+    hello.classList.add('opened');
+      // fountain of hearts and sparkles that arc up and fall
+    for(let k=0;k<54;k++){
+      const b=document.createElement('i');b.className='hl-bit';b.textContent=['♥','✦','♥','✧'][k%4];
+      b.style.color=['#ff9fd6','#fff','#c99cff','#ffe1a8'][k%4];b.style.fontSize=(.8+Math.random()*1.3)+'rem';
+      hello.appendChild(b);
+      const x=(Math.random()-.5)*innerWidth*1.1,y=-(110+Math.random()*innerHeight*.42);
+      b.animate&&b.animate([
+        {opacity:0,transform:'translate(0,0) scale(.3)'},
+        {opacity:1,transform:`translate(${x*.6}px,${y}px) scale(1.2) rotate(${x/3}deg)`,offset:.45},
+        {opacity:0,transform:`translate(${x}px,${y+220}px) scale(.8) rotate(${x}deg)`}
+      ],{duration:2100+Math.random()*900,delay:Math.random()*600,easing:'cubic-bezier(.2,.6,.5,1)',fill:'both'});
+    }
+  },750);
+  // Let the lid finish opening, then softly fade the gift scene away
+  // to reveal the next page underneath — no portal or box-origin transition.
+  setTimeout(()=>{
+    scrollTo(0,0);
+    hello.classList.add('leaving');
+    setTimeout(()=>{
+      hello.remove();
+      const app=document.querySelector('.app');
+      app.inert=false;
+      document.body.style.overflow='';
+    },1500);
+  },3300);
+}
+(function(){
+  const box=document.querySelector('#hello .hl-box');
+  if(!box)return;
+  box.insertAdjacentHTML('beforeend','<div class="hl-orbit">'+[0,1,2,3,4,5].map(k=>`<i style="animation-delay:-${k*1.17}s">${k%2?'✦':'♥'}</i>`).join('')+'</div>');
+  box.querySelector('#giftbox').addEventListener('click',unwrapGift);
+  const hello=box.parentNode;
+  hello.addEventListener('pointerdown',e=>{
+    if(hello.dataset.going||e.target.closest('button'))return;
+    for(let k=0;k<5;k++){
+      const h=document.createElement('i');h.className='hl-tap';h.textContent=k%2?'✦':'♥';
+      h.style.left=e.clientX+Math.random()*60-35+'px';h.style.top=e.clientY+Math.random()*30-25+'px';
+      hello.appendChild(h);setTimeout(()=>h.remove(),1200);
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
